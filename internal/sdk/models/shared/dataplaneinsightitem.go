@@ -68,7 +68,7 @@ func (m *MTLS) GetSupportedBackends() []string {
 	return m.SupportedBackends
 }
 
-type Metadata struct {
+type DataplaneInsightItemMetadata struct {
 }
 
 type Logs struct {
@@ -599,8 +599,8 @@ func (d *DataplaneInsightItemKumaDp) GetVersion() *string {
 	return d.Version
 }
 
-// Version of Envoy and Kuma dataplane
-type Version struct {
+// DataplaneInsightItemVersion - Version of Envoy and Kuma dataplane
+type DataplaneInsightItemVersion struct {
 	// Versions of other dependencies
 	Dependencies map[string]string `json:"dependencies,omitempty"`
 	// Version of Envoy
@@ -609,25 +609,25 @@ type Version struct {
 	KumaDp *DataplaneInsightItemKumaDp `json:"kumaDp,omitempty"`
 }
 
-func (v *Version) GetDependencies() map[string]string {
-	if v == nil {
+func (d *DataplaneInsightItemVersion) GetDependencies() map[string]string {
+	if d == nil {
 		return nil
 	}
-	return v.Dependencies
+	return d.Dependencies
 }
 
-func (v *Version) GetEnvoy() *DataplaneInsightItemEnvoy {
-	if v == nil {
+func (d *DataplaneInsightItemVersion) GetEnvoy() *DataplaneInsightItemEnvoy {
+	if d == nil {
 		return nil
 	}
-	return v.Envoy
+	return d.Envoy
 }
 
-func (v *Version) GetKumaDp() *DataplaneInsightItemKumaDp {
-	if v == nil {
+func (d *DataplaneInsightItemVersion) GetKumaDp() *DataplaneInsightItemKumaDp {
+	if d == nil {
 		return nil
 	}
-	return v.KumaDp
+	return d.KumaDp
 }
 
 // Subscriptions - DiscoverySubscription describes a single ADS subscription created by a Dataplane to the Control Plane.
@@ -646,7 +646,7 @@ type Subscriptions struct {
 	// Status of the ADS subscription.
 	Status *DataplaneInsightItemStatus `json:"status"`
 	// Version of Envoy and Kuma dataplane
-	Version *Version `json:"version,omitempty"`
+	Version *DataplaneInsightItemVersion `json:"version,omitempty"`
 }
 
 func (s Subscriptions) MarshalJSON() ([]byte, error) {
@@ -702,7 +702,7 @@ func (s *Subscriptions) GetStatus() *DataplaneInsightItemStatus {
 	return s.Status
 }
 
-func (s *Subscriptions) GetVersion() *Version {
+func (s *Subscriptions) GetVersion() *DataplaneInsightItemVersion {
 	if s == nil {
 		return nil
 	}
@@ -714,9 +714,9 @@ type DataplaneInsightItem struct {
 	CreationTime *time.Time        `json:"creationTime,omitempty"`
 	Labels       map[string]string `json:"labels,omitempty"`
 	// Insights about mTLS for Dataplane.
-	MTLS     *MTLS     `json:"mTLS,omitempty"`
-	Mesh     string    `json:"mesh"`
-	Metadata *Metadata `json:"metadata,omitempty"`
+	MTLS     *MTLS                         `json:"mTLS,omitempty"`
+	Mesh     string                        `json:"mesh"`
+	Metadata *DataplaneInsightItemMetadata `json:"metadata,omitempty"`
 	// Time at which the resource was updated
 	ModificationTime *time.Time `json:"modificationTime,omitempty"`
 	Name             string     `json:"name"`
@@ -766,7 +766,7 @@ func (d *DataplaneInsightItem) GetMesh() string {
 	return d.Mesh
 }
 
-func (d *DataplaneInsightItem) GetMetadata() *Metadata {
+func (d *DataplaneInsightItem) GetMetadata() *DataplaneInsightItemMetadata {
 	if d == nil {
 		return nil
 	}

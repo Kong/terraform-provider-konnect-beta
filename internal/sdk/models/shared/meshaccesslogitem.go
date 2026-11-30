@@ -74,48 +74,48 @@ func (e *MeshAccessLogItemSpecRulesDefaultType) IsExact() bool {
 	return false
 }
 
-// MeshAccessLogItemSpecRulesFormat - Format of access logs. Placeholders available on
+// MeshAccessLogItemFormat - Format of access logs. Placeholders available on
 // https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators
-type MeshAccessLogItemSpecRulesFormat struct {
+type MeshAccessLogItemFormat struct {
 	JSON            []JSON                                `json:"json,omitempty"`
 	OmitEmptyValues *bool                                 `default:"false" json:"omitEmptyValues"`
 	Plain           *string                               `json:"plain,omitempty"`
 	Type            MeshAccessLogItemSpecRulesDefaultType `json:"type"`
 }
 
-func (m MeshAccessLogItemSpecRulesFormat) MarshalJSON() ([]byte, error) {
+func (m MeshAccessLogItemFormat) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(m, "", false)
 }
 
-func (m *MeshAccessLogItemSpecRulesFormat) UnmarshalJSON(data []byte) error {
+func (m *MeshAccessLogItemFormat) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (m *MeshAccessLogItemSpecRulesFormat) GetJSON() []JSON {
+func (m *MeshAccessLogItemFormat) GetJSON() []JSON {
 	if m == nil {
 		return nil
 	}
 	return m.JSON
 }
 
-func (m *MeshAccessLogItemSpecRulesFormat) GetOmitEmptyValues() *bool {
+func (m *MeshAccessLogItemFormat) GetOmitEmptyValues() *bool {
 	if m == nil {
 		return nil
 	}
 	return m.OmitEmptyValues
 }
 
-func (m *MeshAccessLogItemSpecRulesFormat) GetPlain() *string {
+func (m *MeshAccessLogItemFormat) GetPlain() *string {
 	if m == nil {
 		return nil
 	}
 	return m.Plain
 }
 
-func (m *MeshAccessLogItemSpecRulesFormat) GetType() MeshAccessLogItemSpecRulesDefaultType {
+func (m *MeshAccessLogItemFormat) GetType() MeshAccessLogItemSpecRulesDefaultType {
 	if m == nil {
 		return MeshAccessLogItemSpecRulesDefaultType("")
 	}
@@ -126,12 +126,12 @@ func (m *MeshAccessLogItemSpecRulesFormat) GetType() MeshAccessLogItemSpecRulesD
 type MeshAccessLogItemSpecFile struct {
 	// Format of access logs. Placeholders available on
 	// https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators
-	Format *MeshAccessLogItemSpecRulesFormat `json:"format,omitempty"`
+	Format *MeshAccessLogItemFormat `json:"format,omitempty"`
 	// Path to a file that logs will be written to
 	Path string `json:"path"`
 }
 
-func (m *MeshAccessLogItemSpecFile) GetFormat() *MeshAccessLogItemSpecRulesFormat {
+func (m *MeshAccessLogItemSpecFile) GetFormat() *MeshAccessLogItemFormat {
 	if m == nil {
 		return nil
 	}
@@ -292,48 +292,48 @@ func (e *MeshAccessLogItemSpecRulesDefaultBackendsType) IsExact() bool {
 	return false
 }
 
-// MeshAccessLogItemFormat - Format of access logs. Placeholders available on
+// MeshAccessLogItemSpecFormat - Format of access logs. Placeholders available on
 // https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators
-type MeshAccessLogItemFormat struct {
+type MeshAccessLogItemSpecFormat struct {
 	JSON            []MeshAccessLogItemJSON                       `json:"json,omitempty"`
 	OmitEmptyValues *bool                                         `default:"false" json:"omitEmptyValues"`
 	Plain           *string                                       `json:"plain,omitempty"`
 	Type            MeshAccessLogItemSpecRulesDefaultBackendsType `json:"type"`
 }
 
-func (m MeshAccessLogItemFormat) MarshalJSON() ([]byte, error) {
+func (m MeshAccessLogItemSpecFormat) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(m, "", false)
 }
 
-func (m *MeshAccessLogItemFormat) UnmarshalJSON(data []byte) error {
+func (m *MeshAccessLogItemSpecFormat) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (m *MeshAccessLogItemFormat) GetJSON() []MeshAccessLogItemJSON {
+func (m *MeshAccessLogItemSpecFormat) GetJSON() []MeshAccessLogItemJSON {
 	if m == nil {
 		return nil
 	}
 	return m.JSON
 }
 
-func (m *MeshAccessLogItemFormat) GetOmitEmptyValues() *bool {
+func (m *MeshAccessLogItemSpecFormat) GetOmitEmptyValues() *bool {
 	if m == nil {
 		return nil
 	}
 	return m.OmitEmptyValues
 }
 
-func (m *MeshAccessLogItemFormat) GetPlain() *string {
+func (m *MeshAccessLogItemSpecFormat) GetPlain() *string {
 	if m == nil {
 		return nil
 	}
 	return m.Plain
 }
 
-func (m *MeshAccessLogItemFormat) GetType() MeshAccessLogItemSpecRulesDefaultBackendsType {
+func (m *MeshAccessLogItemSpecFormat) GetType() MeshAccessLogItemSpecRulesDefaultBackendsType {
 	if m == nil {
 		return MeshAccessLogItemSpecRulesDefaultBackendsType("")
 	}
@@ -346,7 +346,7 @@ type MeshAccessLogItemSpecTCP struct {
 	Address string `json:"address"`
 	// Format of access logs. Placeholders available on
 	// https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators
-	Format *MeshAccessLogItemFormat `json:"format,omitempty"`
+	Format *MeshAccessLogItemSpecFormat `json:"format,omitempty"`
 }
 
 func (m *MeshAccessLogItemSpecTCP) GetAddress() string {
@@ -356,7 +356,7 @@ func (m *MeshAccessLogItemSpecTCP) GetAddress() string {
 	return m.Address
 }
 
-func (m *MeshAccessLogItemSpecTCP) GetFormat() *MeshAccessLogItemFormat {
+func (m *MeshAccessLogItemSpecTCP) GetFormat() *MeshAccessLogItemSpecFormat {
 	if m == nil {
 		return nil
 	}
@@ -571,20 +571,20 @@ func (m *MeshAccessLogItemRules) GetMatches() []Matches {
 	return m.Matches
 }
 
-// Kind of the referenced resource
-type Kind string
+// MeshAccessLogItemKind - Kind of the referenced resource
+type MeshAccessLogItemKind string
 
 const (
-	KindMesh      Kind = "Mesh"
-	KindDataplane Kind = "Dataplane"
+	MeshAccessLogItemKindMesh      MeshAccessLogItemKind = "Mesh"
+	MeshAccessLogItemKindDataplane MeshAccessLogItemKind = "Dataplane"
 )
 
-func (e Kind) ToPointer() *Kind {
+func (e MeshAccessLogItemKind) ToPointer() *MeshAccessLogItemKind {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Kind) IsExact() bool {
+func (e *MeshAccessLogItemKind) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "Mesh", "Dataplane":
@@ -599,7 +599,7 @@ func (e *Kind) IsExact() bool {
 // defined in-place.
 type TargetRef struct {
 	// Kind of the referenced resource
-	Kind Kind `json:"kind"`
+	Kind MeshAccessLogItemKind `json:"kind"`
 	// Labels are used to select referenced real resources and to carry legacy
 	// service identity when a common TargetRef must still target old
 	// service-tag based paths.
@@ -609,9 +609,9 @@ type TargetRef struct {
 	SectionName *string `json:"sectionName,omitempty"`
 }
 
-func (t *TargetRef) GetKind() Kind {
+func (t *TargetRef) GetKind() MeshAccessLogItemKind {
 	if t == nil {
-		return Kind("")
+		return MeshAccessLogItemKind("")
 	}
 	return t.Kind
 }
@@ -671,48 +671,48 @@ func (e *MeshAccessLogItemSpecToDefaultBackendsType) IsExact() bool {
 	return false
 }
 
-// MeshAccessLogItemSpecFormat - Format of access logs. Placeholders available on
+// MeshAccessLogItemSpecToFormat - Format of access logs. Placeholders available on
 // https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators
-type MeshAccessLogItemSpecFormat struct {
+type MeshAccessLogItemSpecToFormat struct {
 	JSON            []MeshAccessLogItemSpecJSON                `json:"json,omitempty"`
 	OmitEmptyValues *bool                                      `default:"false" json:"omitEmptyValues"`
 	Plain           *string                                    `json:"plain,omitempty"`
 	Type            MeshAccessLogItemSpecToDefaultBackendsType `json:"type"`
 }
 
-func (m MeshAccessLogItemSpecFormat) MarshalJSON() ([]byte, error) {
+func (m MeshAccessLogItemSpecToFormat) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(m, "", false)
 }
 
-func (m *MeshAccessLogItemSpecFormat) UnmarshalJSON(data []byte) error {
+func (m *MeshAccessLogItemSpecToFormat) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (m *MeshAccessLogItemSpecFormat) GetJSON() []MeshAccessLogItemSpecJSON {
+func (m *MeshAccessLogItemSpecToFormat) GetJSON() []MeshAccessLogItemSpecJSON {
 	if m == nil {
 		return nil
 	}
 	return m.JSON
 }
 
-func (m *MeshAccessLogItemSpecFormat) GetOmitEmptyValues() *bool {
+func (m *MeshAccessLogItemSpecToFormat) GetOmitEmptyValues() *bool {
 	if m == nil {
 		return nil
 	}
 	return m.OmitEmptyValues
 }
 
-func (m *MeshAccessLogItemSpecFormat) GetPlain() *string {
+func (m *MeshAccessLogItemSpecToFormat) GetPlain() *string {
 	if m == nil {
 		return nil
 	}
 	return m.Plain
 }
 
-func (m *MeshAccessLogItemSpecFormat) GetType() MeshAccessLogItemSpecToDefaultBackendsType {
+func (m *MeshAccessLogItemSpecToFormat) GetType() MeshAccessLogItemSpecToDefaultBackendsType {
 	if m == nil {
 		return MeshAccessLogItemSpecToDefaultBackendsType("")
 	}
@@ -723,12 +723,12 @@ func (m *MeshAccessLogItemSpecFormat) GetType() MeshAccessLogItemSpecToDefaultBa
 type MeshAccessLogItemFile struct {
 	// Format of access logs. Placeholders available on
 	// https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators
-	Format *MeshAccessLogItemSpecFormat `json:"format,omitempty"`
+	Format *MeshAccessLogItemSpecToFormat `json:"format,omitempty"`
 	// Path to a file that logs will be written to
 	Path string `json:"path"`
 }
 
-func (m *MeshAccessLogItemFile) GetFormat() *MeshAccessLogItemSpecFormat {
+func (m *MeshAccessLogItemFile) GetFormat() *MeshAccessLogItemSpecToFormat {
 	if m == nil {
 		return nil
 	}
@@ -763,27 +763,27 @@ func (m *MeshAccessLogItemAttributes) GetValue() string {
 	return m.Value
 }
 
-// MeshAccessLogItemSpecKind - Kind of the backend resource.
-type MeshAccessLogItemSpecKind string
+// MeshAccessLogItemSpecToKind - Kind of the backend resource.
+type MeshAccessLogItemSpecToKind string
 
 const (
-	MeshAccessLogItemSpecKindMeshOpenTelemetryBackend MeshAccessLogItemSpecKind = "MeshOpenTelemetryBackend"
+	MeshAccessLogItemSpecToKindMeshOpenTelemetryBackend MeshAccessLogItemSpecToKind = "MeshOpenTelemetryBackend"
 )
 
-func (e MeshAccessLogItemSpecKind) ToPointer() *MeshAccessLogItemSpecKind {
+func (e MeshAccessLogItemSpecToKind) ToPointer() *MeshAccessLogItemSpecToKind {
 	return &e
 }
-func (e *MeshAccessLogItemSpecKind) UnmarshalJSON(data []byte) error {
+func (e *MeshAccessLogItemSpecToKind) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "MeshOpenTelemetryBackend":
-		*e = MeshAccessLogItemSpecKind(v)
+		*e = MeshAccessLogItemSpecToKind(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for MeshAccessLogItemSpecKind: %v", v)
+		return fmt.Errorf("invalid value for MeshAccessLogItemSpecToKind: %v", v)
 	}
 }
 
@@ -791,15 +791,15 @@ func (e *MeshAccessLogItemSpecKind) UnmarshalJSON(data []byte) error {
 // defines the collector endpoint.
 type MeshAccessLogItemBackendRef struct {
 	// Kind of the backend resource.
-	Kind MeshAccessLogItemSpecKind `json:"kind"`
+	Kind MeshAccessLogItemSpecToKind `json:"kind"`
 	// Labels to match the referenced resource. When multiple resources match,
 	// the oldest by creation time wins.
 	Labels map[string]string `json:"labels,omitempty"`
 }
 
-func (m *MeshAccessLogItemBackendRef) GetKind() MeshAccessLogItemSpecKind {
+func (m *MeshAccessLogItemBackendRef) GetKind() MeshAccessLogItemSpecToKind {
 	if m == nil {
-		return MeshAccessLogItemSpecKind("")
+		return MeshAccessLogItemSpecToKind("")
 	}
 	return m.Kind
 }
@@ -889,48 +889,48 @@ func (e *MeshAccessLogItemSpecToDefaultType) IsExact() bool {
 	return false
 }
 
-// MeshAccessLogItemSpecToFormat - Format of access logs. Placeholders available on
+// MeshAccessLogItemSpecToDefaultFormat - Format of access logs. Placeholders available on
 // https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators
-type MeshAccessLogItemSpecToFormat struct {
+type MeshAccessLogItemSpecToDefaultFormat struct {
 	JSON            []MeshAccessLogItemSpecToJSON      `json:"json,omitempty"`
 	OmitEmptyValues *bool                              `default:"false" json:"omitEmptyValues"`
 	Plain           *string                            `json:"plain,omitempty"`
 	Type            MeshAccessLogItemSpecToDefaultType `json:"type"`
 }
 
-func (m MeshAccessLogItemSpecToFormat) MarshalJSON() ([]byte, error) {
+func (m MeshAccessLogItemSpecToDefaultFormat) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(m, "", false)
 }
 
-func (m *MeshAccessLogItemSpecToFormat) UnmarshalJSON(data []byte) error {
+func (m *MeshAccessLogItemSpecToDefaultFormat) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (m *MeshAccessLogItemSpecToFormat) GetJSON() []MeshAccessLogItemSpecToJSON {
+func (m *MeshAccessLogItemSpecToDefaultFormat) GetJSON() []MeshAccessLogItemSpecToJSON {
 	if m == nil {
 		return nil
 	}
 	return m.JSON
 }
 
-func (m *MeshAccessLogItemSpecToFormat) GetOmitEmptyValues() *bool {
+func (m *MeshAccessLogItemSpecToDefaultFormat) GetOmitEmptyValues() *bool {
 	if m == nil {
 		return nil
 	}
 	return m.OmitEmptyValues
 }
 
-func (m *MeshAccessLogItemSpecToFormat) GetPlain() *string {
+func (m *MeshAccessLogItemSpecToDefaultFormat) GetPlain() *string {
 	if m == nil {
 		return nil
 	}
 	return m.Plain
 }
 
-func (m *MeshAccessLogItemSpecToFormat) GetType() MeshAccessLogItemSpecToDefaultType {
+func (m *MeshAccessLogItemSpecToDefaultFormat) GetType() MeshAccessLogItemSpecToDefaultType {
 	if m == nil {
 		return MeshAccessLogItemSpecToDefaultType("")
 	}
@@ -943,7 +943,7 @@ type MeshAccessLogItemTCP struct {
 	Address string `json:"address"`
 	// Format of access logs. Placeholders available on
 	// https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators
-	Format *MeshAccessLogItemSpecToFormat `json:"format,omitempty"`
+	Format *MeshAccessLogItemSpecToDefaultFormat `json:"format,omitempty"`
 }
 
 func (m *MeshAccessLogItemTCP) GetAddress() string {
@@ -953,7 +953,7 @@ func (m *MeshAccessLogItemTCP) GetAddress() string {
 	return m.Address
 }
 
-func (m *MeshAccessLogItemTCP) GetFormat() *MeshAccessLogItemSpecToFormat {
+func (m *MeshAccessLogItemTCP) GetFormat() *MeshAccessLogItemSpecToDefaultFormat {
 	if m == nil {
 		return nil
 	}
@@ -1034,23 +1034,23 @@ func (m *MeshAccessLogItemDefault) GetBackends() []MeshAccessLogItemBackends {
 	return m.Backends
 }
 
-// MeshAccessLogItemKind - Kind of the referenced resource
-type MeshAccessLogItemKind string
+// MeshAccessLogItemSpecKind - Kind of the referenced resource
+type MeshAccessLogItemSpecKind string
 
 const (
-	MeshAccessLogItemKindMesh                 MeshAccessLogItemKind = "Mesh"
-	MeshAccessLogItemKindMeshService          MeshAccessLogItemKind = "MeshService"
-	MeshAccessLogItemKindMeshExternalService  MeshAccessLogItemKind = "MeshExternalService"
-	MeshAccessLogItemKindMeshMultiZoneService MeshAccessLogItemKind = "MeshMultiZoneService"
-	MeshAccessLogItemKindMeshHTTPRoute        MeshAccessLogItemKind = "MeshHTTPRoute"
+	MeshAccessLogItemSpecKindMesh                 MeshAccessLogItemSpecKind = "Mesh"
+	MeshAccessLogItemSpecKindMeshService          MeshAccessLogItemSpecKind = "MeshService"
+	MeshAccessLogItemSpecKindMeshExternalService  MeshAccessLogItemSpecKind = "MeshExternalService"
+	MeshAccessLogItemSpecKindMeshMultiZoneService MeshAccessLogItemSpecKind = "MeshMultiZoneService"
+	MeshAccessLogItemSpecKindMeshHTTPRoute        MeshAccessLogItemSpecKind = "MeshHTTPRoute"
 )
 
-func (e MeshAccessLogItemKind) ToPointer() *MeshAccessLogItemKind {
+func (e MeshAccessLogItemSpecKind) ToPointer() *MeshAccessLogItemSpecKind {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *MeshAccessLogItemKind) IsExact() bool {
+func (e *MeshAccessLogItemSpecKind) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "Mesh", "MeshService", "MeshExternalService", "MeshMultiZoneService", "MeshHTTPRoute":
@@ -1064,7 +1064,7 @@ func (e *MeshAccessLogItemKind) IsExact() bool {
 // destinations.
 type MeshAccessLogItemTargetRef struct {
 	// Kind of the referenced resource
-	Kind MeshAccessLogItemKind `json:"kind"`
+	Kind MeshAccessLogItemSpecKind `json:"kind"`
 	// Labels are used to select referenced real resources and to carry legacy
 	// service identity when a common TargetRef must still target old
 	// service-tag based paths.
@@ -1074,9 +1074,9 @@ type MeshAccessLogItemTargetRef struct {
 	SectionName *string `json:"sectionName,omitempty"`
 }
 
-func (m *MeshAccessLogItemTargetRef) GetKind() MeshAccessLogItemKind {
+func (m *MeshAccessLogItemTargetRef) GetKind() MeshAccessLogItemSpecKind {
 	if m == nil {
-		return MeshAccessLogItemKind("")
+		return MeshAccessLogItemSpecKind("")
 	}
 	return m.Kind
 }

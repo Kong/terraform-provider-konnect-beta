@@ -89,20 +89,20 @@ func (r *MeshHealthCheckResourceModel) RefreshFromSharedMeshHealthCheckItem(ctx 
 						to.Default.HTTP.RequestHeadersToAdd = nil
 					} else {
 						to.Default.HTTP.RequestHeadersToAdd = &tfTypes.RequestHeadersToAdd{}
-						to.Default.HTTP.RequestHeadersToAdd.Add = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+						to.Default.HTTP.RequestHeadersToAdd.Add = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 						for _, addItem := range toItem.Default.HTTP.RequestHeadersToAdd.Add {
-							var add tfTypes.MeshHTTPRouteItemSpecToAdd
+							var add tfTypes.KongPrincipalIdentityOIDCClaim
 
 							add.Name = types.StringValue(addItem.Name)
 							add.Value = types.StringValue(addItem.Value)
 
 							to.Default.HTTP.RequestHeadersToAdd.Add = append(to.Default.HTTP.RequestHeadersToAdd.Add, add)
 						}
-						to.Default.HTTP.RequestHeadersToAdd.Set = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+						to.Default.HTTP.RequestHeadersToAdd.Set = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 						for _, setItem := range toItem.Default.HTTP.RequestHeadersToAdd.Set {
-							var set tfTypes.MeshHTTPRouteItemSpecToAdd
+							var set tfTypes.KongPrincipalIdentityOIDCClaim
 
 							set.Name = types.StringValue(setItem.Name)
 							set.Value = types.StringValue(setItem.Value)

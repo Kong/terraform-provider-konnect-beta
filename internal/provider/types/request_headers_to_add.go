@@ -3,6 +3,6 @@
 package types
 
 type RequestHeadersToAdd struct {
-	Add []MeshHTTPRouteItemSpecToAdd `tfsdk:"add"`
-	Set []MeshHTTPRouteItemSpecToAdd `tfsdk:"set"`
+	Add []KongPrincipalIdentityOIDCClaim `tfsdk:"add"`
+	Set []KongPrincipalIdentityOIDCClaim `tfsdk:"set"`
 }

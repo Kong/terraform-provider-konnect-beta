@@ -61,7 +61,7 @@ func (r *MeshAccessLogResourceModel) RefreshFromSharedMeshAccessLogItem(ctx cont
 					if backendsItem.File.Format == nil {
 						backends.File.Format = nil
 					} else {
-						backends.File.Format = &tfTypes.MeshAccessLogItemSpecRulesFormat{}
+						backends.File.Format = &tfTypes.MeshAccessLogItemFormat{}
 						backends.File.Format.JSON = []tfTypes.EventGatewayModifyHeaderSetAction{}
 
 						for _, jsonVarItem := range backendsItem.File.Format.JSON {
@@ -119,7 +119,7 @@ func (r *MeshAccessLogResourceModel) RefreshFromSharedMeshAccessLogItem(ctx cont
 					if backendsItem.TCP.Format == nil {
 						backends.TCP.Format = nil
 					} else {
-						backends.TCP.Format = &tfTypes.MeshAccessLogItemSpecRulesFormat{}
+						backends.TCP.Format = &tfTypes.MeshAccessLogItemFormat{}
 						backends.TCP.Format.JSON = []tfTypes.EventGatewayModifyHeaderSetAction{}
 
 						for _, jsonVarItem1 := range backendsItem.TCP.Format.JSON {
@@ -195,7 +195,7 @@ func (r *MeshAccessLogResourceModel) RefreshFromSharedMeshAccessLogItem(ctx cont
 					if backendsItem1.File.Format == nil {
 						backends1.File.Format = nil
 					} else {
-						backends1.File.Format = &tfTypes.MeshAccessLogItemSpecRulesFormat{}
+						backends1.File.Format = &tfTypes.MeshAccessLogItemFormat{}
 						backends1.File.Format.JSON = []tfTypes.EventGatewayModifyHeaderSetAction{}
 
 						for _, jsonVarItem2 := range backendsItem1.File.Format.JSON {
@@ -253,7 +253,7 @@ func (r *MeshAccessLogResourceModel) RefreshFromSharedMeshAccessLogItem(ctx cont
 					if backendsItem1.TCP.Format == nil {
 						backends1.TCP.Format = nil
 					} else {
-						backends1.TCP.Format = &tfTypes.MeshAccessLogItemSpecRulesFormat{}
+						backends1.TCP.Format = &tfTypes.MeshAccessLogItemFormat{}
 						backends1.TCP.Format.JSON = []tfTypes.EventGatewayModifyHeaderSetAction{}
 
 						for _, jsonVarItem3 := range backendsItem1.TCP.Format.JSON {
@@ -427,7 +427,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 		for backendsIndex := range r.Spec.Rules[rulesIndex].Default.Backends {
 			var file *shared.MeshAccessLogItemSpecFile
 			if r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].File != nil {
-				var format *shared.MeshAccessLogItemSpecRulesFormat
+				var format *shared.MeshAccessLogItemFormat
 				if r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].File.Format != nil {
 					jsonVar := make([]shared.JSON, 0, len(r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].File.Format.JSON))
 					for jsonIndex := range r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].File.Format.JSON {
@@ -455,7 +455,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 						plain = nil
 					}
 					typeVar1 := shared.MeshAccessLogItemSpecRulesDefaultType(r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].File.Format.Type.ValueString())
-					format = &shared.MeshAccessLogItemSpecRulesFormat{
+					format = &shared.MeshAccessLogItemFormat{
 						JSON:            jsonVar,
 						OmitEmptyValues: omitEmptyValues,
 						Plain:           plain,
@@ -515,7 +515,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 				var address string
 				address = r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].TCP.Address.ValueString()
 
-				var format1 *shared.MeshAccessLogItemFormat
+				var format1 *shared.MeshAccessLogItemSpecFormat
 				if r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].TCP.Format != nil {
 					jsonVar1 := make([]shared.MeshAccessLogItemJSON, 0, len(r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].TCP.Format.JSON))
 					for jsonIndex1 := range r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].TCP.Format.JSON {
@@ -543,7 +543,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 						plain1 = nil
 					}
 					typeVar2 := shared.MeshAccessLogItemSpecRulesDefaultBackendsType(r.Spec.Rules[rulesIndex].Default.Backends[backendsIndex].TCP.Format.Type.ValueString())
-					format1 = &shared.MeshAccessLogItemFormat{
+					format1 = &shared.MeshAccessLogItemSpecFormat{
 						JSON:            jsonVar1,
 						OmitEmptyValues: omitEmptyValues1,
 						Plain:           plain1,
@@ -602,7 +602,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 	}
 	var targetRef *shared.TargetRef
 	if r.Spec.TargetRef != nil {
-		kind1 := shared.Kind(r.Spec.TargetRef.Kind.ValueString())
+		kind1 := shared.MeshAccessLogItemKind(r.Spec.TargetRef.Kind.ValueString())
 		labels2 := make(map[string]string)
 		for labelsKey1 := range r.Spec.TargetRef.Labels {
 			var labelsInst1 string
@@ -628,7 +628,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 		for backendsIndex1 := range r.Spec.To[toIndex].Default.Backends {
 			var file1 *shared.MeshAccessLogItemFile
 			if r.Spec.To[toIndex].Default.Backends[backendsIndex1].File != nil {
-				var format2 *shared.MeshAccessLogItemSpecFormat
+				var format2 *shared.MeshAccessLogItemSpecToFormat
 				if r.Spec.To[toIndex].Default.Backends[backendsIndex1].File.Format != nil {
 					jsonVar2 := make([]shared.MeshAccessLogItemSpecJSON, 0, len(r.Spec.To[toIndex].Default.Backends[backendsIndex1].File.Format.JSON))
 					for jsonIndex2 := range r.Spec.To[toIndex].Default.Backends[backendsIndex1].File.Format.JSON {
@@ -656,7 +656,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 						plain2 = nil
 					}
 					typeVar5 := shared.MeshAccessLogItemSpecToDefaultBackendsType(r.Spec.To[toIndex].Default.Backends[backendsIndex1].File.Format.Type.ValueString())
-					format2 = &shared.MeshAccessLogItemSpecFormat{
+					format2 = &shared.MeshAccessLogItemSpecToFormat{
 						JSON:            jsonVar2,
 						OmitEmptyValues: omitEmptyValues2,
 						Plain:           plain2,
@@ -688,7 +688,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 				}
 				var backendRef1 *shared.MeshAccessLogItemBackendRef
 				if r.Spec.To[toIndex].Default.Backends[backendsIndex1].OpenTelemetry.BackendRef != nil {
-					kind2 := shared.MeshAccessLogItemSpecKind(r.Spec.To[toIndex].Default.Backends[backendsIndex1].OpenTelemetry.BackendRef.Kind.ValueString())
+					kind2 := shared.MeshAccessLogItemSpecToKind(r.Spec.To[toIndex].Default.Backends[backendsIndex1].OpenTelemetry.BackendRef.Kind.ValueString())
 					labels3 := make(map[string]string)
 					for labelsKey2 := range r.Spec.To[toIndex].Default.Backends[backendsIndex1].OpenTelemetry.BackendRef.Labels {
 						var labelsInst2 string
@@ -716,7 +716,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 				var address1 string
 				address1 = r.Spec.To[toIndex].Default.Backends[backendsIndex1].TCP.Address.ValueString()
 
-				var format3 *shared.MeshAccessLogItemSpecToFormat
+				var format3 *shared.MeshAccessLogItemSpecToDefaultFormat
 				if r.Spec.To[toIndex].Default.Backends[backendsIndex1].TCP.Format != nil {
 					jsonVar3 := make([]shared.MeshAccessLogItemSpecToJSON, 0, len(r.Spec.To[toIndex].Default.Backends[backendsIndex1].TCP.Format.JSON))
 					for jsonIndex3 := range r.Spec.To[toIndex].Default.Backends[backendsIndex1].TCP.Format.JSON {
@@ -744,7 +744,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 						plain3 = nil
 					}
 					typeVar6 := shared.MeshAccessLogItemSpecToDefaultType(r.Spec.To[toIndex].Default.Backends[backendsIndex1].TCP.Format.Type.ValueString())
-					format3 = &shared.MeshAccessLogItemSpecToFormat{
+					format3 = &shared.MeshAccessLogItemSpecToDefaultFormat{
 						JSON:            jsonVar3,
 						OmitEmptyValues: omitEmptyValues3,
 						Plain:           plain3,
@@ -767,7 +767,7 @@ func (r *MeshAccessLogResourceModel) ToSharedMeshAccessLogItemInput(ctx context.
 		default1 := shared.MeshAccessLogItemDefault{
 			Backends: backends1,
 		}
-		kind3 := shared.MeshAccessLogItemKind(r.Spec.To[toIndex].TargetRef.Kind.ValueString())
+		kind3 := shared.MeshAccessLogItemSpecKind(r.Spec.To[toIndex].TargetRef.Kind.ValueString())
 		labels4 := make(map[string]string)
 		for labelsKey3 := range r.Spec.To[toIndex].TargetRef.Labels {
 			var labelsInst3 string

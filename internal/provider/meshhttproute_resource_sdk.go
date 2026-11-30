@@ -83,10 +83,10 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 							filters.RequestHeaderModifier = nil
 						} else {
 							filters.RequestHeaderModifier = &tfTypes.MeshHTTPRouteItemRequestHeaderModifier{}
-							filters.RequestHeaderModifier.Add = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+							filters.RequestHeaderModifier.Add = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 							for _, addItem := range filtersItem.RequestHeaderModifier.Add {
-								var add tfTypes.MeshHTTPRouteItemSpecToAdd
+								var add tfTypes.KongPrincipalIdentityOIDCClaim
 
 								add.Name = types.StringValue(addItem.Name)
 								add.Value = types.StringValue(addItem.Value)
@@ -97,10 +97,10 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 							for _, v := range filtersItem.RequestHeaderModifier.Remove {
 								filters.RequestHeaderModifier.Remove = append(filters.RequestHeaderModifier.Remove, types.StringValue(v))
 							}
-							filters.RequestHeaderModifier.Set = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+							filters.RequestHeaderModifier.Set = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 							for _, setItem := range filtersItem.RequestHeaderModifier.Set {
-								var set tfTypes.MeshHTTPRouteItemSpecToAdd
+								var set tfTypes.KongPrincipalIdentityOIDCClaim
 
 								set.Name = types.StringValue(setItem.Name)
 								set.Value = types.StringValue(setItem.Value)
@@ -124,7 +124,7 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 							filters.RequestMirror.BackendRef.SectionName = types.StringPointerValue(filtersItem.RequestMirror.BackendRef.SectionName)
 							filters.RequestMirror.BackendRef.Weight = types.Int64PointerValue(filtersItem.RequestMirror.BackendRef.Weight)
 							if filtersItem.RequestMirror.Percentage != nil {
-								filters.RequestMirror.Percentage = &tfTypes.StandardDeviationFactor{}
+								filters.RequestMirror.Percentage = &tfTypes.Port{}
 								if filtersItem.RequestMirror.Percentage.Integer != nil {
 									filters.RequestMirror.Percentage.Integer = types.Int64PointerValue(filtersItem.RequestMirror.Percentage.Integer)
 								}
@@ -162,10 +162,10 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 							filters.ResponseHeaderModifier = nil
 						} else {
 							filters.ResponseHeaderModifier = &tfTypes.MeshHTTPRouteItemRequestHeaderModifier{}
-							filters.ResponseHeaderModifier.Add = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+							filters.ResponseHeaderModifier.Add = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 							for _, addItem1 := range filtersItem.ResponseHeaderModifier.Add {
-								var add1 tfTypes.MeshHTTPRouteItemSpecToAdd
+								var add1 tfTypes.KongPrincipalIdentityOIDCClaim
 
 								add1.Name = types.StringValue(addItem1.Name)
 								add1.Value = types.StringValue(addItem1.Value)
@@ -176,10 +176,10 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 							for _, v := range filtersItem.ResponseHeaderModifier.Remove {
 								filters.ResponseHeaderModifier.Remove = append(filters.ResponseHeaderModifier.Remove, types.StringValue(v))
 							}
-							filters.ResponseHeaderModifier.Set = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+							filters.ResponseHeaderModifier.Set = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 							for _, setItem1 := range filtersItem.ResponseHeaderModifier.Set {
-								var set1 tfTypes.MeshHTTPRouteItemSpecToAdd
+								var set1 tfTypes.KongPrincipalIdentityOIDCClaim
 
 								set1.Name = types.StringValue(setItem1.Name)
 								set1.Value = types.StringValue(setItem1.Value)
@@ -228,10 +228,10 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 						filters1.RequestHeaderModifier = nil
 					} else {
 						filters1.RequestHeaderModifier = &tfTypes.MeshHTTPRouteItemRequestHeaderModifier{}
-						filters1.RequestHeaderModifier.Add = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+						filters1.RequestHeaderModifier.Add = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 						for _, addItem2 := range filtersItem1.RequestHeaderModifier.Add {
-							var add2 tfTypes.MeshHTTPRouteItemSpecToAdd
+							var add2 tfTypes.KongPrincipalIdentityOIDCClaim
 
 							add2.Name = types.StringValue(addItem2.Name)
 							add2.Value = types.StringValue(addItem2.Value)
@@ -242,10 +242,10 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 						for _, v := range filtersItem1.RequestHeaderModifier.Remove {
 							filters1.RequestHeaderModifier.Remove = append(filters1.RequestHeaderModifier.Remove, types.StringValue(v))
 						}
-						filters1.RequestHeaderModifier.Set = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+						filters1.RequestHeaderModifier.Set = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 						for _, setItem2 := range filtersItem1.RequestHeaderModifier.Set {
-							var set2 tfTypes.MeshHTTPRouteItemSpecToAdd
+							var set2 tfTypes.KongPrincipalIdentityOIDCClaim
 
 							set2.Name = types.StringValue(setItem2.Name)
 							set2.Value = types.StringValue(setItem2.Value)
@@ -269,7 +269,7 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 						filters1.RequestMirror.BackendRef.SectionName = types.StringPointerValue(filtersItem1.RequestMirror.BackendRef.SectionName)
 						filters1.RequestMirror.BackendRef.Weight = types.Int64PointerValue(filtersItem1.RequestMirror.BackendRef.Weight)
 						if filtersItem1.RequestMirror.Percentage != nil {
-							filters1.RequestMirror.Percentage = &tfTypes.StandardDeviationFactor{}
+							filters1.RequestMirror.Percentage = &tfTypes.Port{}
 							if filtersItem1.RequestMirror.Percentage.Integer != nil {
 								filters1.RequestMirror.Percentage.Integer = types.Int64PointerValue(filtersItem1.RequestMirror.Percentage.Integer)
 							}
@@ -307,10 +307,10 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 						filters1.ResponseHeaderModifier = nil
 					} else {
 						filters1.ResponseHeaderModifier = &tfTypes.MeshHTTPRouteItemRequestHeaderModifier{}
-						filters1.ResponseHeaderModifier.Add = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+						filters1.ResponseHeaderModifier.Add = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 						for _, addItem3 := range filtersItem1.ResponseHeaderModifier.Add {
-							var add3 tfTypes.MeshHTTPRouteItemSpecToAdd
+							var add3 tfTypes.KongPrincipalIdentityOIDCClaim
 
 							add3.Name = types.StringValue(addItem3.Name)
 							add3.Value = types.StringValue(addItem3.Value)
@@ -321,10 +321,10 @@ func (r *MeshHTTPRouteResourceModel) RefreshFromSharedMeshHTTPRouteItem(ctx cont
 						for _, v := range filtersItem1.ResponseHeaderModifier.Remove {
 							filters1.ResponseHeaderModifier.Remove = append(filters1.ResponseHeaderModifier.Remove, types.StringValue(v))
 						}
-						filters1.ResponseHeaderModifier.Set = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+						filters1.ResponseHeaderModifier.Set = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 						for _, setItem3 := range filtersItem1.ResponseHeaderModifier.Set {
-							var set3 tfTypes.MeshHTTPRouteItemSpecToAdd
+							var set3 tfTypes.KongPrincipalIdentityOIDCClaim
 
 							set3.Name = types.StringValue(setItem3.Name)
 							set3.Value = types.StringValue(setItem3.Value)

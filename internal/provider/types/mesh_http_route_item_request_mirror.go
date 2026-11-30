@@ -4,5 +4,5 @@ package types
 
 type MeshHTTPRouteItemRequestMirror struct {
 	BackendRef *MeshHTTPRouteItemSpecBackendRef `tfsdk:"backend_ref"`
-	Percentage *StandardDeviationFactor         `tfsdk:"percentage"`
+	Percentage *Port                            `tfsdk:"percentage"`
 }

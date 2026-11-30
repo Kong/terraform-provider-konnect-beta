@@ -161,7 +161,7 @@ func (r *MeshZoneResource) Create(ctx context.Context, req resource.CreateReques
 	}
 	res, err := r.client.Zone.PostZone(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -205,7 +205,7 @@ func (r *MeshZoneResource) Create(ctx context.Context, req resource.CreateReques
 	}
 	res1, err := r.client.Zone.GetZone(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -265,7 +265,7 @@ func (r *MeshZoneResource) Read(ctx context.Context, req resource.ReadRequest, r
 	}
 	res, err := r.client.Zone.GetZone(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -319,7 +319,7 @@ func (r *MeshZoneResource) Update(ctx context.Context, req resource.UpdateReques
 	}
 	res, err := r.client.Zone.PutZone(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -359,7 +359,7 @@ func (r *MeshZoneResource) Update(ctx context.Context, req resource.UpdateReques
 	}
 	res1, err := r.client.Zone.GetZone(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -419,7 +419,7 @@ func (r *MeshZoneResource) Delete(ctx context.Context, req resource.DeleteReques
 	}
 	res, err := r.client.Zone.DeleteZone(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}

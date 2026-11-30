@@ -227,7 +227,14 @@ func CreateStandardDeviationFactorStr(str string) StandardDeviationFactor {
 	}
 }
 
-func (u *StandardDeviationFactor) UnmarshalJSON(data []byte) error {
+func (u *StandardDeviationFactor) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = StandardDeviationFactor{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -502,7 +509,14 @@ func CreateHealthyPanicThresholdStr(str string) HealthyPanicThreshold {
 	}
 }
 
-func (u *HealthyPanicThreshold) UnmarshalJSON(data []byte) error {
+func (u *HealthyPanicThreshold) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthyPanicThreshold{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -934,7 +948,14 @@ func CreateMeshCircuitBreakerItemStandardDeviationFactorStr(str string) MeshCirc
 	}
 }
 
-func (u *MeshCircuitBreakerItemStandardDeviationFactor) UnmarshalJSON(data []byte) error {
+func (u *MeshCircuitBreakerItemStandardDeviationFactor) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshCircuitBreakerItemStandardDeviationFactor{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -1209,7 +1230,14 @@ func CreateMeshCircuitBreakerItemHealthyPanicThresholdStr(str string) MeshCircui
 	}
 }
 
-func (u *MeshCircuitBreakerItemHealthyPanicThreshold) UnmarshalJSON(data []byte) error {
+func (u *MeshCircuitBreakerItemHealthyPanicThreshold) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshCircuitBreakerItemHealthyPanicThreshold{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 

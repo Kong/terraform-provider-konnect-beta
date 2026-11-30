@@ -105,7 +105,7 @@ func (r *MeshExternalServiceResourceModel) RefreshFromSharedMeshExternalServiceI
 					if resp.Spec.TLS.Verification.CaCert.EnvVar == nil {
 						r.Spec.TLS.Verification.CaCert.EnvVar = nil
 					} else {
-						r.Spec.TLS.Verification.CaCert.EnvVar = &tfTypes.EventGatewayACLOperation{}
+						r.Spec.TLS.Verification.CaCert.EnvVar = &tfTypes.AIGatewayDatastoreRef{}
 						r.Spec.TLS.Verification.CaCert.EnvVar.Name = types.StringValue(resp.Spec.TLS.Verification.CaCert.EnvVar.Name)
 					}
 					if resp.Spec.TLS.Verification.CaCert.File == nil {
@@ -136,7 +136,7 @@ func (r *MeshExternalServiceResourceModel) RefreshFromSharedMeshExternalServiceI
 					if resp.Spec.TLS.Verification.ClientCert.EnvVar == nil {
 						r.Spec.TLS.Verification.ClientCert.EnvVar = nil
 					} else {
-						r.Spec.TLS.Verification.ClientCert.EnvVar = &tfTypes.EventGatewayACLOperation{}
+						r.Spec.TLS.Verification.ClientCert.EnvVar = &tfTypes.AIGatewayDatastoreRef{}
 						r.Spec.TLS.Verification.ClientCert.EnvVar.Name = types.StringValue(resp.Spec.TLS.Verification.ClientCert.EnvVar.Name)
 					}
 					if resp.Spec.TLS.Verification.ClientCert.File == nil {
@@ -167,7 +167,7 @@ func (r *MeshExternalServiceResourceModel) RefreshFromSharedMeshExternalServiceI
 					if resp.Spec.TLS.Verification.ClientKey.EnvVar == nil {
 						r.Spec.TLS.Verification.ClientKey.EnvVar = nil
 					} else {
-						r.Spec.TLS.Verification.ClientKey.EnvVar = &tfTypes.EventGatewayACLOperation{}
+						r.Spec.TLS.Verification.ClientKey.EnvVar = &tfTypes.AIGatewayDatastoreRef{}
 						r.Spec.TLS.Verification.ClientKey.EnvVar.Name = types.StringValue(resp.Spec.TLS.Verification.ClientKey.EnvVar.Name)
 					}
 					if resp.Spec.TLS.Verification.ClientKey.File == nil {

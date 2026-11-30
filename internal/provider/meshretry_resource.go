@@ -581,7 +581,7 @@ func (r *MeshRetryResource) Create(ctx context.Context, req resource.CreateReque
 	}
 	res, err := r.client.MeshRetry.PostMeshRetry(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -625,7 +625,7 @@ func (r *MeshRetryResource) Create(ctx context.Context, req resource.CreateReque
 	}
 	res1, err := r.client.MeshRetry.GetMeshRetry(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -685,7 +685,7 @@ func (r *MeshRetryResource) Read(ctx context.Context, req resource.ReadRequest, 
 	}
 	res, err := r.client.MeshRetry.GetMeshRetry(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -739,7 +739,7 @@ func (r *MeshRetryResource) Update(ctx context.Context, req resource.UpdateReque
 	}
 	res, err := r.client.MeshRetry.PutMeshRetry(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -779,7 +779,7 @@ func (r *MeshRetryResource) Update(ctx context.Context, req resource.UpdateReque
 	}
 	res1, err := r.client.MeshRetry.GetMeshRetry(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -839,7 +839,7 @@ func (r *MeshRetryResource) Delete(ctx context.Context, req resource.DeleteReque
 	}
 	res, err := r.client.MeshRetry.DeleteMeshRetry(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}

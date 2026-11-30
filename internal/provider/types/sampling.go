@@ -3,7 +3,7 @@
 package types
 
 type Sampling struct {
-	Client  *StandardDeviationFactor `tfsdk:"client"`
-	Overall *StandardDeviationFactor `tfsdk:"overall"`
-	Random  *StandardDeviationFactor `tfsdk:"random"`
+	Client  *Port `tfsdk:"client"`
+	Overall *Port `tfsdk:"overall"`
+	Random  *Port `tfsdk:"random"`
 }

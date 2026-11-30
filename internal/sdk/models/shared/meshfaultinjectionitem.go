@@ -68,7 +68,14 @@ func CreatePercentageStr(str string) Percentage {
 	}
 }
 
-func (u *Percentage) UnmarshalJSON(data []byte) error {
+func (u *Percentage) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = Percentage{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -184,7 +191,14 @@ func CreateMeshFaultInjectionItemPercentageStr(str string) MeshFaultInjectionIte
 	}
 }
 
-func (u *MeshFaultInjectionItemPercentage) UnmarshalJSON(data []byte) error {
+func (u *MeshFaultInjectionItemPercentage) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshFaultInjectionItemPercentage{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -298,7 +312,14 @@ func CreateMeshFaultInjectionItemSpecPercentageStr(str string) MeshFaultInjectio
 	}
 }
 
-func (u *MeshFaultInjectionItemSpecPercentage) UnmarshalJSON(data []byte) error {
+func (u *MeshFaultInjectionItemSpecPercentage) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshFaultInjectionItemSpecPercentage{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -653,7 +674,14 @@ func CreateMeshFaultInjectionItemSpecToPercentageStr(str string) MeshFaultInject
 	}
 }
 
-func (u *MeshFaultInjectionItemSpecToPercentage) UnmarshalJSON(data []byte) error {
+func (u *MeshFaultInjectionItemSpecToPercentage) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshFaultInjectionItemSpecToPercentage{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -769,7 +797,14 @@ func CreateMeshFaultInjectionItemSpecToDefaultPercentageStr(str string) MeshFaul
 	}
 }
 
-func (u *MeshFaultInjectionItemSpecToDefaultPercentage) UnmarshalJSON(data []byte) error {
+func (u *MeshFaultInjectionItemSpecToDefaultPercentage) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshFaultInjectionItemSpecToDefaultPercentage{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -883,7 +918,14 @@ func CreateMeshFaultInjectionItemSpecToDefaultHTTPPercentageStr(str string) Mesh
 	}
 }
 
-func (u *MeshFaultInjectionItemSpecToDefaultHTTPPercentage) UnmarshalJSON(data []byte) error {
+func (u *MeshFaultInjectionItemSpecToDefaultHTTPPercentage) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshFaultInjectionItemSpecToDefaultHTTPPercentage{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 

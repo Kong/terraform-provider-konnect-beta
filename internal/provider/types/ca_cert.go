@@ -7,7 +7,7 @@ import (
 )
 
 type CaCert struct {
-	EnvVar         *EventGatewayACLOperation                `tfsdk:"env_var"`
+	EnvVar         *AIGatewayDatastoreRef                   `tfsdk:"env_var"`
 	File           *MeshExternalServiceItemFile             `tfsdk:"file"`
 	InsecureInline *ExactList                               `tfsdk:"insecure_inline"`
 	SecretRef      *MeshExternalServiceItemSpecTLSSecretRef `tfsdk:"secret_ref"`

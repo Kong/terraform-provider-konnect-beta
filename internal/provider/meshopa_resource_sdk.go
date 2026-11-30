@@ -52,7 +52,7 @@ func (r *MeshOPAResourceModel) RefreshFromSharedMeshOPAItem(ctx context.Context,
 				if resp.Spec.Default.AgentConfig.EnvVar == nil {
 					r.Spec.Default.AgentConfig.EnvVar = nil
 				} else {
-					r.Spec.Default.AgentConfig.EnvVar = &tfTypes.EventGatewayACLOperation{}
+					r.Spec.Default.AgentConfig.EnvVar = &tfTypes.AIGatewayDatastoreRef{}
 					r.Spec.Default.AgentConfig.EnvVar.Name = types.StringValue(resp.Spec.Default.AgentConfig.EnvVar.Name)
 				}
 				if resp.Spec.Default.AgentConfig.File == nil {
@@ -86,7 +86,7 @@ func (r *MeshOPAResourceModel) RefreshFromSharedMeshOPAItem(ctx context.Context,
 				if appendPoliciesItem.Rego.EnvVar == nil {
 					appendPolicies.Rego.EnvVar = nil
 				} else {
-					appendPolicies.Rego.EnvVar = &tfTypes.EventGatewayACLOperation{}
+					appendPolicies.Rego.EnvVar = &tfTypes.AIGatewayDatastoreRef{}
 					appendPolicies.Rego.EnvVar.Name = types.StringValue(appendPoliciesItem.Rego.EnvVar.Name)
 				}
 				if appendPoliciesItem.Rego.File == nil {

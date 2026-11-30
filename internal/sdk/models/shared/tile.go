@@ -24,7 +24,7 @@ type Tile struct {
 func CreateTileChart(chart ChartTile) Tile {
 	typ := TileTypeChart
 
-	typStr := ChartTileType(typ)
+	typStr := Type(typ)
 	chart.Type = typStr
 
 	return Tile{
@@ -33,7 +33,14 @@ func CreateTileChart(chart ChartTile) Tile {
 	}
 }
 
-func (u *Tile) UnmarshalJSON(data []byte) error {
+func (u *Tile) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = Tile{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	type discriminator struct {
 		Type string `json:"type"`

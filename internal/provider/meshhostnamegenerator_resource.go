@@ -221,7 +221,7 @@ func (r *MeshHostnameGeneratorResource) Create(ctx context.Context, req resource
 	}
 	res, err := r.client.HostnameGenerator.PostHostnameGenerator(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -265,7 +265,7 @@ func (r *MeshHostnameGeneratorResource) Create(ctx context.Context, req resource
 	}
 	res1, err := r.client.HostnameGenerator.GetHostnameGenerator(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -325,7 +325,7 @@ func (r *MeshHostnameGeneratorResource) Read(ctx context.Context, req resource.R
 	}
 	res, err := r.client.HostnameGenerator.GetHostnameGenerator(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -379,7 +379,7 @@ func (r *MeshHostnameGeneratorResource) Update(ctx context.Context, req resource
 	}
 	res, err := r.client.HostnameGenerator.PutHostnameGenerator(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -419,7 +419,7 @@ func (r *MeshHostnameGeneratorResource) Update(ctx context.Context, req resource
 	}
 	res1, err := r.client.HostnameGenerator.GetHostnameGenerator(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -479,7 +479,7 @@ func (r *MeshHostnameGeneratorResource) Delete(ctx context.Context, req resource
 	}
 	res, err := r.client.HostnameGenerator.DeleteHostnameGenerator(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}

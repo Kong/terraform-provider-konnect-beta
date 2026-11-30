@@ -155,7 +155,7 @@ func (r *MeshGlobalSecretAliasResource) Create(ctx context.Context, req resource
 	}
 	res, err := r.client.GlobalSecret.PostGlobalSecretAlias(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -199,7 +199,7 @@ func (r *MeshGlobalSecretAliasResource) Create(ctx context.Context, req resource
 	}
 	res1, err := r.client.GlobalSecret.GetGlobalSecretAlias(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -259,7 +259,7 @@ func (r *MeshGlobalSecretAliasResource) Read(ctx context.Context, req resource.R
 	}
 	res, err := r.client.GlobalSecret.GetGlobalSecretAlias(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -313,7 +313,7 @@ func (r *MeshGlobalSecretAliasResource) Update(ctx context.Context, req resource
 	}
 	res, err := r.client.GlobalSecret.PutGlobalSecretAlias(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -353,7 +353,7 @@ func (r *MeshGlobalSecretAliasResource) Update(ctx context.Context, req resource
 	}
 	res1, err := r.client.GlobalSecret.GetGlobalSecretAlias(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -413,7 +413,7 @@ func (r *MeshGlobalSecretAliasResource) Delete(ctx context.Context, req resource
 	}
 	res, err := r.client.GlobalSecret.DeleteGlobalSecretAlias(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}

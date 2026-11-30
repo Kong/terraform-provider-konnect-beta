@@ -67,20 +67,20 @@ func (r *MeshRateLimitResourceModel) RefreshFromSharedMeshRateLimitItem(ctx cont
 								rules.Default.Local.HTTP.OnRateLimit.Headers = nil
 							} else {
 								rules.Default.Local.HTTP.OnRateLimit.Headers = &tfTypes.RequestHeadersToAdd{}
-								rules.Default.Local.HTTP.OnRateLimit.Headers.Add = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+								rules.Default.Local.HTTP.OnRateLimit.Headers.Add = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 								for _, addItem := range rulesItem.Default.Local.HTTP.OnRateLimit.Headers.Add {
-									var add tfTypes.MeshHTTPRouteItemSpecToAdd
+									var add tfTypes.KongPrincipalIdentityOIDCClaim
 
 									add.Name = types.StringValue(addItem.Name)
 									add.Value = types.StringValue(addItem.Value)
 
 									rules.Default.Local.HTTP.OnRateLimit.Headers.Add = append(rules.Default.Local.HTTP.OnRateLimit.Headers.Add, add)
 								}
-								rules.Default.Local.HTTP.OnRateLimit.Headers.Set = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+								rules.Default.Local.HTTP.OnRateLimit.Headers.Set = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 								for _, setItem := range rulesItem.Default.Local.HTTP.OnRateLimit.Headers.Set {
-									var set tfTypes.MeshHTTPRouteItemSpecToAdd
+									var set tfTypes.KongPrincipalIdentityOIDCClaim
 
 									set.Name = types.StringValue(setItem.Name)
 									set.Value = types.StringValue(setItem.Value)
@@ -177,20 +177,20 @@ func (r *MeshRateLimitResourceModel) RefreshFromSharedMeshRateLimitItem(ctx cont
 								to.Default.Local.HTTP.OnRateLimit.Headers = nil
 							} else {
 								to.Default.Local.HTTP.OnRateLimit.Headers = &tfTypes.RequestHeadersToAdd{}
-								to.Default.Local.HTTP.OnRateLimit.Headers.Add = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+								to.Default.Local.HTTP.OnRateLimit.Headers.Add = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 								for _, addItem1 := range toItem.Default.Local.HTTP.OnRateLimit.Headers.Add {
-									var add1 tfTypes.MeshHTTPRouteItemSpecToAdd
+									var add1 tfTypes.KongPrincipalIdentityOIDCClaim
 
 									add1.Name = types.StringValue(addItem1.Name)
 									add1.Value = types.StringValue(addItem1.Value)
 
 									to.Default.Local.HTTP.OnRateLimit.Headers.Add = append(to.Default.Local.HTTP.OnRateLimit.Headers.Add, add1)
 								}
-								to.Default.Local.HTTP.OnRateLimit.Headers.Set = []tfTypes.MeshHTTPRouteItemSpecToAdd{}
+								to.Default.Local.HTTP.OnRateLimit.Headers.Set = []tfTypes.KongPrincipalIdentityOIDCClaim{}
 
 								for _, setItem1 := range toItem.Default.Local.HTTP.OnRateLimit.Headers.Set {
-									var set1 tfTypes.MeshHTTPRouteItemSpecToAdd
+									var set1 tfTypes.KongPrincipalIdentityOIDCClaim
 
 									set1.Name = types.StringValue(setItem1.Name)
 									set1.Value = types.StringValue(setItem1.Value)

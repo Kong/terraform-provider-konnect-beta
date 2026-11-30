@@ -634,7 +634,7 @@ func (r *DashboardResourceModel) ToSharedDashboardUpdateRequest(ctx context.Cont
 				Position: position,
 				Size:     size,
 			}
-			typeVar := shared.ChartTileType(r.Definition.Tiles[tilesItem].Chart.Type.ValueString())
+			typeVar := shared.Type(r.Definition.Tiles[tilesItem].Chart.Type.ValueString())
 			var definition1 shared.AnyChartTileDefinition
 			var chartVisualization *shared.ChartVisualization
 			if r.Definition.Tiles[tilesItem].Chart.Definition.ChartVisualization != nil {

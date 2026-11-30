@@ -46,7 +46,7 @@ func (r *MeshIdentityResourceModel) RefreshFromSharedMeshIdentityItem(ctx contex
 		if resp.Spec.Provider == nil {
 			r.Spec.Provider = nil
 		} else {
-			r.Spec.Provider = &tfTypes.MeshIdentityItemProvider{}
+			r.Spec.Provider = &tfTypes.Provider{}
 			if resp.Spec.Provider.Bundled == nil {
 				r.Spec.Provider.Bundled = nil
 			} else {
@@ -68,7 +68,7 @@ func (r *MeshIdentityResourceModel) RefreshFromSharedMeshIdentityItem(ctx contex
 						if resp.Spec.Provider.Bundled.Ca.Certificate.EnvVar == nil {
 							r.Spec.Provider.Bundled.Ca.Certificate.EnvVar = nil
 						} else {
-							r.Spec.Provider.Bundled.Ca.Certificate.EnvVar = &tfTypes.EventGatewayACLOperation{}
+							r.Spec.Provider.Bundled.Ca.Certificate.EnvVar = &tfTypes.AIGatewayDatastoreRef{}
 							r.Spec.Provider.Bundled.Ca.Certificate.EnvVar.Name = types.StringValue(resp.Spec.Provider.Bundled.Ca.Certificate.EnvVar.Name)
 						}
 						if resp.Spec.Provider.Bundled.Ca.Certificate.File == nil {
@@ -99,7 +99,7 @@ func (r *MeshIdentityResourceModel) RefreshFromSharedMeshIdentityItem(ctx contex
 						if resp.Spec.Provider.Bundled.Ca.PrivateKey.EnvVar == nil {
 							r.Spec.Provider.Bundled.Ca.PrivateKey.EnvVar = nil
 						} else {
-							r.Spec.Provider.Bundled.Ca.PrivateKey.EnvVar = &tfTypes.EventGatewayACLOperation{}
+							r.Spec.Provider.Bundled.Ca.PrivateKey.EnvVar = &tfTypes.AIGatewayDatastoreRef{}
 							r.Spec.Provider.Bundled.Ca.PrivateKey.EnvVar.Name = types.StringValue(resp.Spec.Provider.Bundled.Ca.PrivateKey.EnvVar.Name)
 						}
 						if resp.Spec.Provider.Bundled.Ca.PrivateKey.File == nil {
@@ -322,7 +322,7 @@ func (r *MeshIdentityResourceModel) ToSharedMeshIdentityItemInput(ctx context.Co
 	if !r.Labels.IsUnknown() && !r.Labels.IsNull() {
 		diags.Append(r.Labels.ElementsAs(ctx, &labels, true)...)
 	}
-	var provider *shared.MeshIdentityItemProvider
+	var provider *shared.Provider
 	if r.Spec.Provider != nil {
 		var bundled *shared.Bundled
 		if r.Spec.Provider.Bundled != nil {
@@ -508,7 +508,7 @@ func (r *MeshIdentityResourceModel) ToSharedMeshIdentityItemInput(ctx context.Co
 			}
 		}
 		typeVar3 := shared.MeshIdentityItemSpecType(r.Spec.Provider.Type.ValueString())
-		provider = &shared.MeshIdentityItemProvider{
+		provider = &shared.Provider{
 			Bundled:   bundled,
 			Extension: extension,
 			Spire:     spire,

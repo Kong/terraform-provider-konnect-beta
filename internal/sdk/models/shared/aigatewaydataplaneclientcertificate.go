@@ -7,8 +7,8 @@ import (
 	"time"
 )
 
-// AIGatewayDataPlaneClientCertificateMetadata - Metadata extracted from the certificate.
-type AIGatewayDataPlaneClientCertificateMetadata struct {
+// Metadata extracted from the certificate.
+type Metadata struct {
 	// The certificate subject.
 	Subject *string `json:"subject,omitempty"`
 	// The certificate issuer.
@@ -35,85 +35,84 @@ type AIGatewayDataPlaneClientCertificateMetadata struct {
 	IsCa *bool `json:"is_ca,omitempty"`
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetSubject() *string {
-	if a == nil {
+func (m *Metadata) GetSubject() *string {
+	if m == nil {
 		return nil
 	}
-	return a.Subject
+	return m.Subject
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetIssuer() *string {
-	if a == nil {
+func (m *Metadata) GetIssuer() *string {
+	if m == nil {
 		return nil
 	}
-	return a.Issuer
+	return m.Issuer
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetSanNames() []string {
-	if a == nil {
+func (m *Metadata) GetSanNames() []string {
+	if m == nil {
 		return nil
 	}
-	return a.SanNames
+	return m.SanNames
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetExpiry() *int64 {
-	if a == nil {
+func (m *Metadata) GetExpiry() *int64 {
+	if m == nil {
 		return nil
 	}
-	return a.Expiry
+	return m.Expiry
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetKeyUsages() []string {
-	if a == nil {
+func (m *Metadata) GetKeyUsages() []string {
+	if m == nil {
 		return nil
 	}
-	return a.KeyUsages
+	return m.KeyUsages
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetSnis() []string {
-	if a == nil {
+func (m *Metadata) GetSnis() []string {
+	if m == nil {
 		return nil
 	}
-	return a.Snis
+	return m.Snis
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetDNSNames() []string {
-	if a == nil {
+func (m *Metadata) GetDNSNames() []string {
+	if m == nil {
 		return nil
 	}
-	return a.DNSNames
+	return m.DNSNames
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetEmailAddresses() []string {
-	if a == nil {
+func (m *Metadata) GetEmailAddresses() []string {
+	if m == nil {
 		return nil
 	}
-	return a.EmailAddresses
+	return m.EmailAddresses
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetIPAddresses() []string {
-	if a == nil {
+func (m *Metadata) GetIPAddresses() []string {
+	if m == nil {
 		return nil
 	}
-	return a.IPAddresses
+	return m.IPAddresses
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetUris() []string {
-	if a == nil {
+func (m *Metadata) GetUris() []string {
+	if m == nil {
 		return nil
 	}
-	return a.Uris
+	return m.Uris
 }
 
-func (a *AIGatewayDataPlaneClientCertificateMetadata) GetIsCa() *bool {
-	if a == nil {
+func (m *Metadata) GetIsCa() *bool {
+	if m == nil {
 		return nil
 	}
-	return a.IsCa
+	return m.IsCa
 }
 
-// AIGatewayDataPlaneClientCertificate - **Pre-release Feature**
-// This feature is currently in beta and is subject to change.
+// AIGatewayDataPlaneClientCertificate - Response body for creating a DataPlane certificate.
 type AIGatewayDataPlaneClientCertificate struct {
 	// JSON escaped string of the certificate.
 	Cert string `json:"cert"`
@@ -121,14 +120,30 @@ type AIGatewayDataPlaneClientCertificate struct {
 	Title string `json:"title"`
 	// An optional description of the certificate.
 	Description *string `json:"description,omitempty"`
+	// Public labels store information about an entity that can be used for filtering a list of objects.
+	//
+	// Public labels are intended to store **PUBLIC** metadata.
+	//
+	// Keys must be of length 1-63 characters, and cannot start with "kong", "konnect", "mesh", "kic", or "_".
+	//
+	Labels map[string]string `json:"labels,omitempty"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long and must not be empty.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy map[string]string `json:"managed_by,omitempty"`
 	// Contains a unique identifier used for this resource.
 	ID string `json:"id"`
 	// An ISO-8601 timestamp representation of entity creation date.
 	CreatedAt time.Time `json:"created_at"`
 	// An ISO-8601 timestamp representation of entity update date.
 	UpdatedAt time.Time `json:"updated_at"`
+	// An immutable read-only flag to identify resource managed by Konnect services.
+	KonnectManaged *bool `json:"konnect_managed,omitempty"`
 	// Metadata extracted from the certificate.
-	Metadata *AIGatewayDataPlaneClientCertificateMetadata `json:"metadata,omitempty"`
+	Metadata *Metadata `json:"metadata,omitempty"`
 }
 
 func (a AIGatewayDataPlaneClientCertificate) MarshalJSON() ([]byte, error) {
@@ -163,6 +178,20 @@ func (a *AIGatewayDataPlaneClientCertificate) GetDescription() *string {
 	return a.Description
 }
 
+func (a *AIGatewayDataPlaneClientCertificate) GetLabels() map[string]string {
+	if a == nil {
+		return nil
+	}
+	return a.Labels
+}
+
+func (a *AIGatewayDataPlaneClientCertificate) GetManagedBy() map[string]string {
+	if a == nil {
+		return nil
+	}
+	return a.ManagedBy
+}
+
 func (a *AIGatewayDataPlaneClientCertificate) GetID() string {
 	if a == nil {
 		return ""
@@ -184,7 +213,14 @@ func (a *AIGatewayDataPlaneClientCertificate) GetUpdatedAt() time.Time {
 	return a.UpdatedAt
 }
 
-func (a *AIGatewayDataPlaneClientCertificate) GetMetadata() *AIGatewayDataPlaneClientCertificateMetadata {
+func (a *AIGatewayDataPlaneClientCertificate) GetKonnectManaged() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.KonnectManaged
+}
+
+func (a *AIGatewayDataPlaneClientCertificate) GetMetadata() *Metadata {
 	if a == nil {
 		return nil
 	}

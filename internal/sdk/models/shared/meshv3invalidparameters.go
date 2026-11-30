@@ -95,7 +95,14 @@ func CreateMeshV3InvalidParametersMeshV3InvalidParameterDependentItem(meshV3Inva
 	}
 }
 
-func (u *MeshV3InvalidParameters) UnmarshalJSON(data []byte) error {
+func (u *MeshV3InvalidParameters) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshV3InvalidParameters{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 

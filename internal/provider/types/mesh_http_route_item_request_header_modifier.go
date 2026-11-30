@@ -7,7 +7,7 @@ import (
 )
 
 type MeshHTTPRouteItemRequestHeaderModifier struct {
-	Add    []MeshHTTPRouteItemSpecToAdd `tfsdk:"add"`
-	Remove []types.String               `tfsdk:"remove"`
-	Set    []MeshHTTPRouteItemSpecToAdd `tfsdk:"set"`
+	Add    []KongPrincipalIdentityOIDCClaim `tfsdk:"add"`
+	Remove []types.String                   `tfsdk:"remove"`
+	Set    []KongPrincipalIdentityOIDCClaim `tfsdk:"set"`
 }

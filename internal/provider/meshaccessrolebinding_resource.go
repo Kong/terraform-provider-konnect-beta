@@ -186,7 +186,7 @@ func (r *MeshAccessRoleBindingResource) Create(ctx context.Context, req resource
 	}
 	res, err := r.client.AccessRoleBinding.PostAccessRoleBinding(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -230,7 +230,7 @@ func (r *MeshAccessRoleBindingResource) Create(ctx context.Context, req resource
 	}
 	res1, err := r.client.AccessRoleBinding.GetAccessRoleBinding(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -290,7 +290,7 @@ func (r *MeshAccessRoleBindingResource) Read(ctx context.Context, req resource.R
 	}
 	res, err := r.client.AccessRoleBinding.GetAccessRoleBinding(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -344,7 +344,7 @@ func (r *MeshAccessRoleBindingResource) Update(ctx context.Context, req resource
 	}
 	res, err := r.client.AccessRoleBinding.PutAccessRoleBinding(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}
@@ -384,7 +384,7 @@ func (r *MeshAccessRoleBindingResource) Update(ctx context.Context, req resource
 	}
 	res1, err := r.client.AccessRoleBinding.GetAccessRoleBinding(ctx, *request1)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res1 != nil && res1.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
 		}
@@ -444,7 +444,7 @@ func (r *MeshAccessRoleBindingResource) Delete(ctx context.Context, req resource
 	}
 	res, err := r.client.AccessRoleBinding.DeleteAccessRoleBinding(ctx, *request)
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
 			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
 		}

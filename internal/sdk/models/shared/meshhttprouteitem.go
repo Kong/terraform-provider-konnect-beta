@@ -268,7 +268,14 @@ func CreateMeshHTTPRouteItemSpecPercentageStr(str string) MeshHTTPRouteItemSpecP
 	}
 }
 
-func (u *MeshHTTPRouteItemSpecPercentage) UnmarshalJSON(data []byte) error {
+func (u *MeshHTTPRouteItemSpecPercentage) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshHTTPRouteItemSpecPercentage{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -1000,7 +1007,14 @@ func CreateMeshHTTPRouteItemPercentageStr(str string) MeshHTTPRouteItemPercentag
 	}
 }
 
-func (u *MeshHTTPRouteItemPercentage) UnmarshalJSON(data []byte) error {
+func (u *MeshHTTPRouteItemPercentage) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MeshHTTPRouteItemPercentage{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 

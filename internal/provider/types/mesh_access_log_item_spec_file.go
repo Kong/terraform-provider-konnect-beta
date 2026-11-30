@@ -7,6 +7,6 @@ import (
 )
 
 type MeshAccessLogItemSpecFile struct {
-	Format *MeshAccessLogItemSpecRulesFormat `tfsdk:"format"`
-	Path   types.String                      `tfsdk:"path"`
+	Format *MeshAccessLogItemFormat `tfsdk:"format"`
+	Path   types.String             `tfsdk:"path"`
 }

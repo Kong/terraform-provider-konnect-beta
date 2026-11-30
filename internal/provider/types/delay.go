@@ -7,6 +7,6 @@ import (
 )
 
 type Delay struct {
-	Percentage *StandardDeviationFactor `tfsdk:"percentage"`
-	Value      types.String             `tfsdk:"value"`
+	Percentage *Port        `tfsdk:"percentage"`
+	Value      types.String `tfsdk:"value"`
 }

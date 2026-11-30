@@ -3,5 +3,5 @@
 package types
 
 type FailoverThreshold struct {
-	Percentage *StandardDeviationFactor `tfsdk:"percentage"`
+	Percentage *Port `tfsdk:"percentage"`
 }
