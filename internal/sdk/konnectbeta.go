@@ -336,10 +336,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *KonnectBeta {
 	sdk := &KonnectBeta{
-		SDKVersion: "0.22.0",
+		SDKVersion: "0.23.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 0.22.0 2.968.17 2.0.0 github.com/kong/terraform-provider-konnect-beta/internal/sdk",
-			SDKVersion:        "0.22.0",
+			UserAgent:         "speakeasy-sdk/terraform 0.23.0 2.968.17 2.0.0 github.com/kong/terraform-provider-konnect-beta/internal/sdk",
+			SDKVersion:        "0.23.0",
 			GenVersion:        "2.968.17",
 			OpenAPIDocVersion: "2.0.0",
 			ServerList:        ServerList,
