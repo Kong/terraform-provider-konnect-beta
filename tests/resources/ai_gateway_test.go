@@ -151,4 +151,22 @@ func TestAIGateway(t *testing.T) {
 			resource.TestCheckResourceAttr("konnect_ai_gateway_sni.my_aigatewaysni", "name", "tf-test-sni"),
 		))
 	})
+
+	t.Run("custom-policy", func(t *testing.T) {
+		resource.Test(t, aiGatewayCase(
+			resource.TestCheckResourceAttr("konnect_ai_gateway_custom_policy.my_aigatewaycustompolicy", "installed.name", "tf-test-installed-custom-policy"),
+		))
+	})
+
+	t.Run("datastore-redis-ce", func(t *testing.T) {
+		resource.Test(t, aiGatewayCase(
+			resource.TestCheckResourceAttr("konnect_ai_gateway_datastore.my_aigatewaydatastore", "redis_ce.name", "tf-test-redis-ce"),
+		))
+	})
+
+	t.Run("datastore-token-vault", func(t *testing.T) {
+		resource.Test(t, aiGatewayCase(
+			resource.TestCheckResourceAttr("konnect_ai_gateway_datastore.my_aigatewaydatastore", "token_vault.name", "tf-test-token-vault"),
+		))
+	})
 }

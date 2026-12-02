@@ -50,6 +50,13 @@ func TestIdentityDirectory(t *testing.T) {
 		`)
 		require.NoError(t, err)
 
+		// Children of the directory live in one test so only a single directory is used (org quota).
+		children, err := hclbuilder.FromFile("testdata/TestIdentityDirectory/children.tf")
+		require.NoError(t, err)
+		identityDirectoryWithChildren := func() *hclbuilder.Builder {
+			return builder.Upsert(controlPlane).Upsert(identityDirectory).Upsert(children)
+		}
+
 		resource.Test(t, resource.TestCase{
 			ProtoV6ProviderFactories: providerFactoryBetaOnly,
 			ExternalProviders: map[string]resource.ExternalProvider{
@@ -57,7 +64,7 @@ func TestIdentityDirectory(t *testing.T) {
 			},
 			Steps: []resource.TestStep{
 				{
-					Config: builder.Upsert(controlPlane).Upsert(identityDirectory).Build(),
+					Config: identityDirectoryWithChildren().Build(),
 					ConfigPlanChecks: resource.ConfigPlanChecks{
 						PreApply: []plancheck.PlanCheck{
 							plancheck.ExpectResourceAction(
@@ -89,10 +96,21 @@ func TestIdentityDirectory(t *testing.T) {
 							"konnect_gateway_control_plane.test_cp_for_directory",
 							"id",
 						),
+						// Children of the directory
+						resource.TestCheckResourceAttr("konnect_identity_group.my_group", "name", "tf-test-group"),
+						resource.TestCheckResourceAttr("konnect_identity_principal.my_principal", "type", "agent"),
+						resource.TestCheckResourceAttrSet("konnect_identity_group_membership.my_membership", "directory_id"),
+						resource.TestCheckResourceAttr("konnect_identity_principal_api_key.my_principal_api_key", "name", "tf-test-principal-key"),
+						resource.TestCheckResourceAttr("konnect_identity_group_api_key.my_group_api_key", "name", "tf-test-group-key"),
+						resource.TestCheckResourceAttr("konnect_identity_principal_basic_auth.my_basic_auth", "username", "tf-test-basic-user"),
+						resource.TestCheckResourceAttrSet("konnect_identity_principal_basic_auth_password.my_basic_auth_password", "id"),
+						resource.TestCheckResourceAttr("konnect_identity_trusted_idp.my_trusted_idp", "issuer_url", "https://acme.okta.com/oauth2/default"),
+						resource.TestCheckResourceAttr("konnect_identity_vault_key.my_vault_key", "name", "tf-test-vault-key"),
+						resource.TestCheckResourceAttr("konnect_identity_vault_provider.my_vault_provider", "name", "tf-test-vault-provider"),
 					),
 				},
 				{
-					Config: builder.Upsert(controlPlane).Upsert(identityDirectory).Build(),
+					Config: identityDirectoryWithChildren().Build(),
 					ConfigPlanChecks: resource.ConfigPlanChecks{
 						PreApply: []plancheck.PlanCheck{
 							plancheck.ExpectEmptyPlan(),
@@ -102,7 +120,7 @@ func TestIdentityDirectory(t *testing.T) {
 				{
 					Config: builder.Upsert(controlPlane).Upsert(
 						identityDirectory.AddAttribute("description", `"Updated description for directory with control planes"`),
-					).Build(),
+					).Upsert(children).Build(),
 					ConfigPlanChecks: resource.ConfigPlanChecks{
 						PreApply: []plancheck.PlanCheck{
 							plancheck.ExpectResourceAction(
@@ -120,7 +138,7 @@ func TestIdentityDirectory(t *testing.T) {
 					),
 				},
 				{
-					Config: builder.Upsert(controlPlane).Upsert(identityDirectory).Build(),
+					Config: identityDirectoryWithChildren().Build(),
 					ConfigPlanChecks: resource.ConfigPlanChecks{
 						PreApply: []plancheck.PlanCheck{
 							plancheck.ExpectEmptyPlan(),
