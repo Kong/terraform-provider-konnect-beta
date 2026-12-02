@@ -57,7 +57,6 @@ resource "konnect_identity_trusted_idp" "my_trusted_idp" {
   directory_id = konnect_identity_directory.test_directory_with_cp.id
   display_name = "tf-test-trusted-idp"
   issuer_url   = "https://acme.okta.com/oauth2/default"
-  jwks_uri     = "https://acme.okta.com/oauth2/default/v1/keys"
 }
 
 resource "konnect_identity_vault_key" "my_vault_key" {
