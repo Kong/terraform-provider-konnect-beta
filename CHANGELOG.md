@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.23.0
-> Released on 2026/10/??
+> Released on 2026/12/02
 
 ### BREAKING CHANGES
 * `konnect_ai_gateway_identity_provider` resource is removed - use `konnect_ai_gateway_auth_strategy` instead
