@@ -104,7 +104,7 @@ func TestIdentityDirectory(t *testing.T) {
 						resource.TestCheckResourceAttr("konnect_identity_group_api_key.my_group_api_key", "name", "tf-test-group-key"),
 						resource.TestCheckResourceAttr("konnect_identity_principal_basic_auth.my_basic_auth", "username", "tf-test-basic-user"),
 						resource.TestCheckResourceAttrSet("konnect_identity_principal_basic_auth_password.my_basic_auth_password", "id"),
-						resource.TestCheckResourceAttr("konnect_identity_trusted_idp.my_trusted_idp", "issuer_url", "https://acme.okta.com/oauth2/default"),
+						resource.TestCheckResourceAttr("konnect_identity_trusted_idp.my_trusted_idp", "issuer_url", "https://accounts.google.com"),
 						resource.TestCheckResourceAttr("konnect_identity_vault_key.my_vault_key", "name", "tf-test-vault-key"),
 						resource.TestCheckResourceAttr("konnect_identity_vault_provider.my_vault_provider", "name", "tf-test-vault-provider"),
 					),
