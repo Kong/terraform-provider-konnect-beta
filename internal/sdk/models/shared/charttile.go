@@ -109,27 +109,27 @@ func (l *Layout) GetSize() Size {
 	return l.Size
 }
 
-// ChartTileType - The type of tile.  Chart tiles must have type 'chart'.
-type ChartTileType string
+// Type - The type of tile.  Chart tiles must have type 'chart'.
+type Type string
 
 const (
-	ChartTileTypeChart ChartTileType = "chart"
+	TypeChart Type = "chart"
 )
 
-func (e ChartTileType) ToPointer() *ChartTileType {
+func (e Type) ToPointer() *Type {
 	return &e
 }
-func (e *ChartTileType) UnmarshalJSON(data []byte) error {
+func (e *Type) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "chart":
-		*e = ChartTileType(v)
+		*e = Type(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for ChartTileType: %v", v)
+		return fmt.Errorf("invalid value for Type: %v", v)
 	}
 }
 
@@ -143,7 +143,7 @@ type ChartTile struct {
 	//
 	Layout Layout `json:"layout"`
 	// The type of tile.  Chart tiles must have type 'chart'.
-	Type ChartTileType `json:"type"`
+	Type Type `json:"type"`
 	// The tile's definition, which consists of a query to fetch data and a visualization to render the data.
 	// Charts and tables expect certain query types to render properly. The documentation for the individual visualization types has more information.
 	//
@@ -168,9 +168,9 @@ func (c *ChartTile) GetLayout() Layout {
 	return c.Layout
 }
 
-func (c *ChartTile) GetType() ChartTileType {
+func (c *ChartTile) GetType() Type {
 	if c == nil {
-		return ChartTileType("")
+		return Type("")
 	}
 	return c.Type
 }

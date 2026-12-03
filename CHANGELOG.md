@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.23.0
+> Released on 2026/12/02
+
+### BREAKING CHANGES
+* `konnect_ai_gateway_identity_provider` resource is removed - use `konnect_ai_gateway_auth_strategy` instead
+* `config` in `key_auth` and `openid_connect` of `konnect_ai_gateway_auth_strategy` resource is now a structured object instead of a JSON string, and the top-level read-only `config` attribute is removed
+* `spec` field is removed from `konnect_api` resource - use `spec_content` instead
+* `environments` in `konnect_api` resource is now a list instead of a map keyed by environment name, with each element exposing `id`, `name` and `version`
+* `spec.provider` is removed from `konnect_api_version` resource
+* `environment` in `konnect_api_publication` resource is now an object with `id` and `name` instead of a string
+* `assume_role` in `sasl_aws_iam` authentication of `konnect_event_gateway_backend_cluster` resource is flattened - `assume_role.assume_role.arn` is now `assume_role.arn`, and likewise for `session_name`
+* Mesh resources now target the Kong Mesh 3.0 API
+  * `konnect_mesh_gateway`, `konnect_mesh_global_rate_limit`, `konnect_mesh_zone_egress` and `konnect_mesh_zone_ingress` resources are removed
+  * `konnect_mesh` resource no longer has `constraints`, `logging`, `metrics`, `mtls`, `networking`, `routing`, `tracing` and `skip_creating_initial_policies` - use `konnect_mesh_identity`, `konnect_mesh_trust` and policy resources instead
+  * `mesh_services.mode` in `konnect_mesh` resource is now a string instead of an object with `str` / `integer`
+  * `rules.access` in `konnect_mesh_access_role` and `konnect_mesh_access_audit` resources is now a list of strings instead of a list of objects with `str` / `integer`
+  * `rules.when` in `konnect_mesh_access_role` resource no longer has `destinations`, `selectors` and `sources`, and its `target_ref` uses `labels` instead of `mesh` and `tags`
+  * `target_ref` (top-level and in `to`) of all mesh policies only accepts `kind`, `labels` and `section_name` - `mesh`, `name`, `namespace`, `proxy_types` and `tags` are removed
+  * `backend_refs` in `konnect_mesh_http_route` and `konnect_mesh_tcp_route` resources, and `filters.request_mirror.backend_ref` in `konnect_mesh_http_route`, no longer have `mesh`, `name`, `namespace`, `proxy_types` and `tags`
+  * `spec.from` is removed from `konnect_mesh_access_log`, `konnect_mesh_circuit_breaker`, `konnect_mesh_fault_injection`, `konnect_mesh_rate_limit`, `konnect_mesh_timeout`, `konnect_mesh_tls` and `konnect_mesh_traffic_permission` resources - use `spec.rules` instead
+  * `open_telemetry.endpoint` is removed from backends in `konnect_mesh_access_log`, `konnect_mesh_metric` and `konnect_mesh_trace` resources - use `open_telemetry.backend_ref` instead
+  * `inline`, `inline_string` and `secret` are removed from data sources in `konnect_mesh_external_service` (`spec.tls.verification.ca_cert`, `client_cert`, `client_key`) and `konnect_mesh_opa` (`agent_config`, `append_policies[].rego`) - use `type` with `insecure_inline`, `secret_ref`, `env_var` or `file` instead
+  * `hash_policies` is removed from `load_balancer.maglev` and `load_balancer.ring_hash` in `konnect_mesh_load_balancing_strategy` resource - use `spec.to[].default.hash_policies` instead
+  * `spec.to[].default.healthy_panic_threshold` is removed from `konnect_mesh_health_check` resource
+  * `spec.selector.dataplane_tags` is removed from `konnect_mesh_service` resource
+  * `spec.origin` is removed from `konnect_mesh_trust` resource
+
+### Features
+* Add support for new Event Gateway Policies
+  * `konnect_event_gateway_cluster_policy_request_rule_validator`
+  * `konnect_event_gateway_consume_policy_mask_fields`
+  * `konnect_event_gateway_consume_policy_transcode`
+  * `konnect_event_gateway_produce_policy_mask_fields`
+  * `konnect_event_gateway_produce_policy_transcode`
+* Add support for `konnect_ai_gateway_custom_policy` resource, using which you can manage custom policies in an AI Gateway
+* Add support for `konnect_portal_team_developer` resource, using which you can add a developer to a portal team
+* Add support for Token Vault, using which `konnect_ai_gateway_auth_strategy`, `konnect_ai_gateway_mcp_server` and `konnect_ai_gateway_model_provider` resources can resolve upstream credentials dynamically from a Datastore and cache them in Redis, instead of storing credentials statically (requires runtime version 2.3)
+* Add support for new model providers in `konnect_ai_gateway_model_provider` resource
+* Add support for `condition` and `datastores` in `konnect_ai_gateway_policy` resource
+* Add support for CEL-based conditional access rules (`allow_when`, `deny_when`) in access control lists for `konnect_ai_gateway_agent` and `konnect_ai_gateway_model` resources
+* Add support for `min_runtime_version` and `runtime_auto_upgrade` in `konnect_ai_gateway` resource, to control the minimum AI Gateway data plane runtime version and whether it's automatically raised as the data plane fleet upgrades
+* Add support for filtering and grouping dashboard charts by AI Gateway 2.0 entities in `konnect_dashboard` resource
+* Add support for `spec_format` in `konnect_api_version` resource
+* Add support for the Try It UI and spec renderer customization in `konnect_api_publication` and `konnect_portal_customization` resources
+* Add support for inline Avro/JSON schemas and a unified `failure_mode` in `konnect_event_gateway_consume_policy_schema_validation` and `konnect_event_gateway_produce_policy_schema_validation` resources
+* Add support for `environment_id` and `group_id` in `konnect_portal_application` resource, to bind an application to an environment or join an existing application group
+* Add support for `back_channel_logout_enabled` in `konnect_portal_identity_provider` resource
+* Add support for Kong Mesh 3.0
+  * Add `konnect_mesh_global_secret`, `konnect_mesh_global_secret_alias` and `konnect_mesh_zone` resources
+  * Add read-only `kri` to `konnect_mesh_access_audit`, `konnect_mesh_access_role` and `konnect_mesh_access_role_binding` resources
+  * Add `filters` to `spec.to[].rules[].default.backend_refs` in `konnect_mesh_http_route` resource
+  * Add read-only `status.trust_domain` to `konnect_mesh_identity` resource
+
 ## 0.22.0
 > Released on 2026/08/31
 

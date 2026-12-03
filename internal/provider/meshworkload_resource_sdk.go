@@ -40,7 +40,7 @@ func (r *MeshWorkloadResourceModel) RefreshFromSharedWorkloadItem(ctx context.Co
 		r.Mesh = types.StringPointerValue(resp.Mesh)
 		r.ModificationTime = types.StringPointerValue(typeconvert.TimePointerToStringPointer(resp.ModificationTime))
 		r.Name = types.StringValue(resp.Name)
-		r.Spec = &tfTypes.RawProviderConfig{}
+		r.Spec = &tfTypes.AIGatewayAgentBalancerAIGatewayUpstreamBalancerLeastConnectionsConfig{}
 		if resp.Status == nil {
 			r.Status = nil
 		} else {
@@ -97,6 +97,31 @@ func (r *MeshWorkloadResourceModel) ToOperationsGetWorkloadRequest(ctx context.C
 		CpID: cpID,
 		Mesh: mesh,
 		Name: name,
+	}
+
+	return &out, diags
+}
+
+func (r *MeshWorkloadResourceModel) ToOperationsPostWorkloadRequest(ctx context.Context) (*operations.PostWorkloadRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var cpID string
+	cpID = r.CpID.ValueString()
+
+	var mesh string
+	mesh = r.Mesh.ValueString()
+
+	workloadItem, workloadItemDiags := r.ToSharedWorkloadItemInput(ctx)
+	diags.Append(workloadItemDiags...)
+
+	if diags.HasError() {
+		return nil, diags
+	}
+
+	out := operations.PostWorkloadRequest{
+		CpID:         cpID,
+		Mesh:         mesh,
+		WorkloadItem: *workloadItem,
 	}
 
 	return &out, diags

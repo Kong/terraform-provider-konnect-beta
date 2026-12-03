@@ -125,15 +125,6 @@ func TestAIGateway(t *testing.T) {
 		))
 	})
 
-	t.Run("identity-providers", func(t *testing.T) {
-		resource.Test(t, aiGatewayCase(
-			resource.ComposeAggregateTestCheckFunc(
-				resource.TestCheckResourceAttr("konnect_ai_gateway_identity_provider.my_aigatewayidentityprovider", "name", "tf-test-key-auth-identity-provider"),
-				resource.TestCheckResourceAttr("konnect_ai_gateway_identity_provider.my_aigatewayidentityprovider_oidc", "name", "tf-test-openid-connect-identity-provider"),
-			),
-		))
-	})
-
 	t.Run("certificate", func(t *testing.T) {
 		resource.Test(t, aiGatewayCase(
 			resource.TestCheckResourceAttr("konnect_ai_gateway_certificate.my_aigatewaycertificate", "name", "tf-test-certificate"),
@@ -158,6 +149,24 @@ func TestAIGateway(t *testing.T) {
 	t.Run("sni", func(t *testing.T) {
 		resource.Test(t, aiGatewayCase(
 			resource.TestCheckResourceAttr("konnect_ai_gateway_sni.my_aigatewaysni", "name", "tf-test-sni"),
+		))
+	})
+
+	t.Run("custom-policy", func(t *testing.T) {
+		resource.Test(t, aiGatewayCase(
+			resource.TestCheckResourceAttr("konnect_ai_gateway_custom_policy.my_aigatewaycustompolicy", "installed.name", "tf-test-installed-custom-policy"),
+		))
+	})
+
+	t.Run("datastore-redis-ce", func(t *testing.T) {
+		resource.Test(t, aiGatewayCase(
+			resource.TestCheckResourceAttr("konnect_ai_gateway_datastore.my_aigatewaydatastore", "redis_ce.name", "tf-test-redis-ce"),
+		))
+	})
+
+	t.Run("datastore-token-vault", func(t *testing.T) {
+		resource.Test(t, aiGatewayCase(
+			resource.TestCheckResourceAttr("konnect_ai_gateway_datastore.my_aigatewaydatastore", "token_vault.name", "tf-test-token-vault"),
 		))
 	})
 }
